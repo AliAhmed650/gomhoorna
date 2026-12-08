@@ -1,0 +1,39 @@
+name: gomhoorna
+description: جمهورنا - الكورة المصرية في بيتك وفي كل مكان
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.0
+  google_fonts: ^6.2.1
+  shared_preferences: ^2.2.3
+  url_launcher: ^6.3.0
+  xml: ^6.5.0
+  flutter_svg: ^2.0.10
+  firebase_core: any
+  firebase_auth: any
+  cloud_firestore: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/logo.png
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo.png
+    - assets/logo_banner.png
