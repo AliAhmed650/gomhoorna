@@ -466,8 +466,10 @@ class Api {
   /// الأخبار من RSS (مفيش مفتاح مطلوب).
   static Future<List<NewsItem>> news() async {
     final q = Uri.encodeComponent('الدوري المصري الأهلي الزمالك');
-    final uri = Uri.parse(
-        'https://news.google.com/rss/search?q=$q&hl=ar&gl=EG&ceid=EG:ar');
+    // على الويب المتصفح بيحجب Google News (CORS)، فبنعدّيه من الوسيط لو متحط.
+    final uri = _hasProxy
+        ? Uri.parse('$proxyUrl/news?q=$q')
+        : Uri.parse('https://news.google.com/rss/search?q=$q&hl=ar&gl=EG&ceid=EG:ar');
     final res = await http.get(uri).timeout(const Duration(seconds: 15));
     if (res.statusCode != 200) throw Exception('مقدرتش أجيب الأخبار (${res.statusCode})');
     final doc = XmlDocument.parse(utf8.decode(res.bodyBytes));

@@ -24,6 +24,10 @@ export default {
     } else if (url.pathname.startsWith('/fd/')) {
       target = 'https://api.football-data.org/v4' + url.pathname.slice(3) + url.search;
       headers = { 'X-Auth-Token': env.FD_KEY };
+    } else if (url.pathname === '/news') {
+      const q = url.searchParams.get('q') || '';
+      target = 'https://news.google.com/rss/search?q=' + encodeURIComponent(q) + '&hl=ar&gl=EG&ceid=EG:ar';
+      headers = { 'User-Agent': 'Mozilla/5.0' };
     } else {
       return new Response('gomhoorna proxy', { headers: CORS });
     }
