@@ -471,7 +471,9 @@ class Api {
         ? Uri.parse('$proxyUrl/news?q=$q')
         : Uri.parse('https://news.google.com/rss/search?q=$q&hl=ar&gl=EG&ceid=EG:ar');
     final res = await http.get(uri).timeout(const Duration(seconds: 15));
-    if (res.statusCode != 200) throw Exception('مقدرتش أجيب الأخبار (${res.statusCode})');
+    if (res.statusCode != 200) {
+      throw Exception('مقدرتش أجيب الأخبار (${res.statusCode}) ${utf8.decode(res.bodyBytes, allowMalformed: true)}');
+    }
     final doc = XmlDocument.parse(utf8.decode(res.bodyBytes));
     return doc.findAllElements('item').take(30).map((e) {
       var title = e.getElement('title')?.innerText ?? '';

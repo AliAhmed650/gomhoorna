@@ -63,7 +63,7 @@ class _FansScreenState extends State<FansScreen> {
           Text('إجمالي المشجعين ${d.totalFans}',
               style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
           const Spacer(),
-          Text('أصوات الأسبوع ', style: const TextStyle(color: C.muted)),
+          const Text('أصوات الأسبوع ', style: TextStyle(color: C.muted)),
           Text('${d.myWeek}',
               style: const TextStyle(color: C.accent, fontWeight: FontWeight.w900, fontSize: 17)),
         ]),

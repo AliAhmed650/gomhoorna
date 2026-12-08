@@ -192,7 +192,7 @@ class _TableScreenState extends State<TableScreen> {
       child: Column(children: [
         Row(children: [
           const SizedBox(width: 12),
-          SizedBox(width: 26, child: Text('#', style: head)),
+          const SizedBox(width: 26, child: Text('#', style: head)),
           const SizedBox(width: 6),
           const Expanded(child: Text('الفريق', style: head)),
           h('لعب', 34), h('ف', 30), h('ت', 30), h('خ', 30), h('نقاط', 40),
